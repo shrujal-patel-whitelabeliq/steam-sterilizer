@@ -574,7 +574,7 @@
     overflow: hidden;
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(3.5rem, 15.5vw, 17rem);
+    font-size: clamp(2.75rem, 11.5vw, 13.5rem);
     line-height: 0.9;
     letter-spacing: -0.04em;
     color: transparent;

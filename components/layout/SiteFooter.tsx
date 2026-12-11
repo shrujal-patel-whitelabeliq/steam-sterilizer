@@ -106,7 +106,7 @@ export function SiteFooter() {
       <div className="container-site" aria-hidden="true">
         <p data-wordmark className="wordmark">
           {'JB BROTHERS'.split('').map((ch, i) =>
-            ch === ' ' ? <span key={i} className="w-[0.25em]" /> : <span key={i} data-letter>{ch}</span>,
+            ch === ' ' ? <span key={i} className="w-[0.3em] shrink-0" /> : <span key={i} data-letter>{ch}</span>,
           )}
         </p>
       </div>
