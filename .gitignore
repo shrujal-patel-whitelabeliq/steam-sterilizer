@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next/
+/.next-e2e/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+/reports/lighthouse/*.json
+
+# env (only .env.example is committed)
+.env
+.env*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# local audit downloads (untrusted, reproducible from the live site)
+/audit-snapshot/
+/tools/audit/browser/node_modules/

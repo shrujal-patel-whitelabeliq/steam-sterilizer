@@ -1,0 +1,465 @@
+{
+ "generated": "2026-12-11",
+ "status": "proposal — pending approval",
+ "redirects": [
+  {
+   "source": "/batch-steam-sterilizer-2/",
+   "destination": "/products/sterilization-fumigation/batch-steam-sterilizer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/bottle-pouch-filling-machine/",
+   "destination": "/products/pumps-filling-conveying/bottle-pouch-filling-machine/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/chatni-cooking-kettle/",
+   "destination": "/products/mixing-blending-cooking/chatni-cooking-kettle/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/cone-mixuture/",
+   "destination": "/products/mixing-blending-cooking/cone-mixture/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/cont-fruit-veg-washer/",
+   "destination": "/products/fruit-vegetable-processing/continuous-fruit-vegetable-washer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/continues-rotary-dryer/",
+   "destination": "/products/drying/continuous-rotary-dryer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/continuous-conveyor-dryer/",
+   "destination": "/products/drying/continuous-conveyor-dryer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/continuous-steam-sterilizer-with-dryer/",
+   "destination": "/products/sterilization-fumigation/continuous-steam-sterilizer-with-dryer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/eto-sterilizer/",
+   "destination": "/products/sterilization-fumigation/eto-sterilizer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/fruits-vegetable-cutting-machine/",
+   "destination": "/products/fruit-vegetable-processing/fruits-vegetable-cutting-machine/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/mass-ribben-paddle-blender/",
+   "destination": "/products/mixing-blending-cooking/mass-ribbon-paddle-blender/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/materials-packing-conveyers/",
+   "destination": "/products/pumps-filling-conveying/material-packing-conveyors/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/mbr-fumigation-machine/",
+   "destination": "/products/sterilization-fumigation/mbr-fumigation-machine/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/our-service/",
+   "destination": "/products/",
+   "permanent": true,
+   "note": "Empty on live and not linked anywhere. Proposal: redirect to the product index (needs approval; alternative: keep as a page if the client supplies content)."
+  },
+  {
+   "source": "/pineapple-skin-remover/",
+   "destination": "/products/fruit-vegetable-processing/pineapple-skin-remover/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/retort-steam-sterilizer/",
+   "destination": "/products/sterilization-fumigation/retort-steam-sterilizer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/s-s-centrifugal-pump/",
+   "destination": "/products/pumps-filling-conveying/ss-centrifugal-pump/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/s-s-liquid-mixing/",
+   "destination": "/products/mixing-blending-cooking/ss-liquid-mixing/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/semi-continues-steam-sterllizer/",
+   "destination": "/products/sterilization-fumigation/semi-continuous-steam-sterilizer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/tray-dryer/",
+   "destination": "/products/drying/tray-dryer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/vacuum-dryer/",
+   "destination": "/products/drying/vacuum-dryer/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/walk-in-cold-room/",
+   "destination": "/products/cold-storage/walk-in-cold-room/",
+   "permanent": true,
+   "note": "Product moves under /products/<category>/ (proposed slug)."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-2/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-3/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-4/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-5/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-5-2/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-6/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/here-are-some-pictures-of-our-jobs-electric-did-last-year-7/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo content; not JB content. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-02-right-description/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-04-velit-esse-molestie/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-05-euismod-tincidunt/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-06-bottom-description/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-08-photography/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/album-no-09-motion/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy-2/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy-2-copy/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy-2-copy-copy/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy-2-copy-copy-2/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/portfolios/clinical-research-center-copy-2-copy-copy-2-copy/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo content; nearest real section is Gallery. Alternative: 410 Gone."
+  },
+  {
+   "source": "/category/life-style/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/category/business/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/category/entertainment/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/category/fashion-trend/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/category/photography/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/category/real-life/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/fashion-trend/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/real-life/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/image/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/quote/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/tag/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/video/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/psd-teplates/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/business/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/portfolio/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/construction/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/tag/one-page/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/type/video/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/type/gallery/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/portfolios_category/builder/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/portfolios_category/electric/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/portfolios_category/hammer/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/portfolios_tag/test/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Theme demo archive."
+  },
+  {
+   "source": "/portfolios/",
+   "destination": "/gallery/",
+   "permanent": true,
+   "note": "Post-type archive.",
+   "pattern": true
+  },
+  {
+   "source": "/feed/",
+   "destination": "/",
+   "permanent": true,
+   "note": "No blog on the new site.",
+   "pattern": true
+  },
+  {
+   "source": "/comments/feed/",
+   "destination": "/",
+   "permanent": true,
+   "note": "No comments on the new site.",
+   "pattern": true
+  },
+  {
+   "source": "/wp-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true,
+   "note": "Replaced by the Next.js sitemap.",
+   "pattern": true
+  },
+  {
+   "source": "/wp-sitemap-:name.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true,
+   "note": "Replaced by the Next.js sitemap.",
+   "pattern": true
+  },
+  {
+   "source": "/author/:slug/",
+   "destination": "/",
+   "permanent": true,
+   "note": "No author pages on the new site.",
+   "pattern": true
+  },
+  {
+   "source": "/page/:n/",
+   "destination": "/",
+   "permanent": true,
+   "note": "Paginated home (pattern)",
+   "pattern": true
+  },
+  {
+   "source": "/?s=:q",
+   "destination": "/products/?q=:q",
+   "permanent": true,
+   "note": "Search is redirected to the product finder.",
+   "pattern": true
+  },
+  {
+   "source": "/wp-content/uploads/:path*",
+   "destination": "/media/:path*",
+   "permanent": true,
+   "note": "Only for media migrated to the new site with the same year/month/filename. Others return 404.",
+   "pattern": true
+  }
+ ]
+}

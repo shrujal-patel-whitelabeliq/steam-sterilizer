@@ -1,0 +1,781 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens (docs/brand-guidelines.md). The default palette and weights
+   are removed, so only brand colours and the 400/500 weights can be used.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Indigo: logo frame and wordmark (500 = #393185) */
+  --color-brand-50: #f3f3f8;
+  --color-brand-100: #e3e2ee;
+  --color-brand-200: #c4c1da;
+  --color-brand-300: #9c98c2;
+  --color-brand-400: #6a64a4;
+  --color-brand-500: #393185;
+  --color-brand-600: #302a71;
+  --color-brand-700: #292360;
+  --color-brand-800: #211c4d;
+  --color-brand-900: #181538;
+
+  /* Cyan: logo monogram (500 = #009AD3). Small text on white uses 700. */
+  --color-accent-50: #f0f9fc;
+  --color-accent-100: #dbf1f9;
+  --color-accent-200: #b2e1f2;
+  --color-accent-300: #80cce9;
+  --color-accent-400: #40b3de;
+  --color-accent-500: #009ad3;
+  --color-accent-600: #0083b3;
+  --color-accent-700: #006f98;
+  --color-accent-800: #00597a;
+  --color-accent-900: #004159;
+
+  /* Amber: the live site's accent, on dark surfaces only */
+  --color-amber-300: #f6dc90;
+  --color-amber-500: #edb820;
+
+  /* Neutrals from the live theme */
+  --color-ink-950: #1a1a1a;
+  --color-ink-900: #222222;
+  --color-ink-850: #2d2d2d;
+  --color-ink-800: #333333;
+  --color-ink-600: #666666;
+  --color-ink-500: #999999;
+  --color-ink-300: #c8c8cc;
+  --color-line: #e3e2ee;
+  --color-surface: #f3f3f8;
+  --color-photo: #efefef;
+
+  /* Form feedback (functional, AA on white) */
+  --color-error: #b42318;
+  --color-success: #067647;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  --shadow-raised: 0 1px 2px rgb(24 21 56 / 0.06), 0 12px 32px -16px rgb(24 21 56 / 0.28);
+  --shadow-header: 0 1px 0 rgb(24 21 56 / 0.06), 0 8px 24px -18px rgb(24 21 56 / 0.35);
+
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-emph: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-mulish), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Type scale and layout helpers (brand-guidelines §3)
+   --------------------------------------------------------------------------- */
+@utility container-site {
+  width: 100%;
+  max-width: 82.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.125rem, 4.6vw + 1rem, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.125rem, 3vw + 1rem, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+@utility text-h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility text-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-850);
+    background: var(--color-white);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    /* Keep focused and anchored elements clear of the fixed header (WCAG 2.4.11). */
+    scroll-padding-top: 6rem;
+  }
+  @media (max-width: 63.999rem) {
+    html:has([data-sticky-actions]) {
+      scroll-padding-bottom: 5rem;
+    }
+    /* The fixed action bar must never cover the end of the footer. */
+    body:has([data-sticky-actions]) {
+      padding-bottom: 4.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+  main {
+    flex: 1 0 auto;
+  }
+  main:focus {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-brand-800);
+    text-wrap: balance;
+  }
+  strong,
+  b,
+  th {
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-100);
+    color: var(--color-brand-900);
+  }
+  button,
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  dialog {
+    color: inherit;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  /* Progressive enhancement: the inline head script adds .js before first paint. */
+  html:not(.js) [data-js-only],
+  html.js [data-no-js] {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components that need nested or state selectors
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Inline links in running text */
+  .link {
+    color: var(--color-brand-500);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-brand-500) 35%, transparent);
+    transition: text-decoration-color 0.15s var(--ease-out);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Verbatim specification content (SpecContent) */
+  .spec {
+    font-variant-numeric: tabular-nums;
+  }
+  .spec > * + * {
+    margin-top: 1rem;
+  }
+  .spec > h3,
+  .spec > h4 {
+    margin-top: 2.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--color-brand-700);
+  }
+  .spec > :first-child {
+    margin-top: 0;
+  }
+  .spec p {
+    color: var(--color-ink-850);
+  }
+  .spec ul,
+  .spec ol {
+    list-style: none;
+    padding: 0;
+    margin-block: 0;
+  }
+  .spec > ul > li,
+  .spec > ol > li {
+    position: relative;
+    padding: 0.7rem 0 0.7rem 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .spec > ul > li:first-child,
+  .spec > ol > li:first-child {
+    border-top: 1px solid var(--color-line);
+  }
+  .spec > ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 1.32rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 1px;
+    background: var(--color-accent-500);
+  }
+  .spec > ol {
+    counter-reset: spec;
+  }
+  .spec > ol > li {
+    counter-increment: spec;
+  }
+  .spec > ol > li::before {
+    content: counter(spec) '.';
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--color-accent-700);
+  }
+  .spec li ul,
+  .spec li ol {
+    margin-top: 0.4rem;
+  }
+  .spec li li {
+    position: relative;
+    padding: 0.15rem 0 0.15rem 1.25rem;
+  }
+  .spec li li::before {
+    content: '';
+    position: absolute;
+    left: 0.125rem;
+    top: 0.95rem;
+    width: 0.45rem;
+    height: 1px;
+    background: var(--color-brand-400);
+  }
+  .spec .spec-details {
+    margin-top: 0.5rem;
+  }
+  .spec .spec-details > * + * {
+    margin-top: 0.5rem;
+  }
+  .spec table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .spec th,
+  .spec td {
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Company copy */
+  .prose-company {
+    max-width: 70ch;
+  }
+  .prose-company > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose-company h2 {
+    margin-top: 2.75rem;
+    font-size: clamp(1.375rem, 1vw + 1rem, 1.75rem);
+    line-height: 1.25;
+  }
+  .prose-company p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  /* Header drop-down panels: closed panels are display:none, so their links leave the tab order.
+     Open/close uses CSS transitions (M-MENU), so no animation library loads on every page. */
+  [data-nav-panel] {
+    display: none;
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.18s var(--ease-out),
+      translate 0.18s var(--ease-out),
+      display 0.18s allow-discrete;
+  }
+  [data-nav-panel][data-open] {
+    display: block;
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    [data-nav-panel][data-open] {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  /* Without JavaScript the panels still open on hover and keyboard focus. */
+  html:not(.js) [data-nav-item]:hover > [data-nav-panel],
+  html:not(.js) [data-nav-item]:focus-within > [data-nav-panel] {
+    display: block;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Native dialogs (mobile menu, lightbox) */
+  dialog.sheet {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: var(--color-white);
+    overscroll-behavior: contain;
+  }
+  dialog.lightbox {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: rgb(24 21 56 / 0.97);
+    color: var(--color-white);
+    overscroll-behavior: contain;
+  }
+  dialog.sheet::backdrop,
+  dialog.lightbox::backdrop {
+    background: rgb(24 21 56 / 0.6);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.sheet[open] {
+      animation: sheet-in 0.22s var(--ease-out);
+    }
+    dialog.lightbox[open] {
+      animation: fade-in 0.18s var(--ease-out);
+    }
+  }
+
+  /* Client logo marquee: a static wrapping grid until the motion engine starts the loop */
+  .marquee-track {
+    display: flex;
+  }
+  .marquee-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .marquee[data-running] {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee[data-running] .marquee-track {
+    width: max-content;
+  }
+  .marquee[data-running] .marquee-group {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: auto;
+    padding-right: 1rem;
+  }
+
+  /* Scroll-snap rail (M-RAIL) */
+  .rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 26rem);
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    /* Line the first card up with the container's content edge at every width. */
+    --rail-inset: max(clamp(1rem, 4vw, 2.5rem), calc((100% - 82.5rem) / 2 + clamp(1rem, 4vw, 2.5rem)));
+    scroll-padding-inline: var(--rail-inset);
+    padding-inline: var(--rail-inset);
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-300) transparent;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 64rem) {
+    .rail {
+      grid-auto-columns: 30rem;
+      gap: 1.5rem;
+    }
+  }
+
+  /* Home hero entrance (M-HERO). Pure CSS, so it never depends on JavaScript and the
+     H1 paints on the first frame (no hidden LCP element). Each heading word rises from
+     behind its own line mask; the photo opens from an inset frame while its zoom settles. */
+  .hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .hero-word > span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-rise] {
+      animation: hero-rise 0.9s var(--ease-emph) both;
+      animation-delay: calc(var(--rise-index, 0) * 120ms + 250ms);
+    }
+    .hero-word > span {
+      animation: word-rise 1.1s var(--ease-emph) both;
+      animation-delay: calc(var(--w, 0) * 70ms + 80ms);
+    }
+    [data-hero-media] {
+      animation: hero-media 1.5s var(--ease-emph) both;
+    }
+    [data-hero-media] img {
+      animation: hero-zoom 2.2s var(--ease-emph) both;
+    }
+    .hero-glow {
+      animation: glow-drift 18s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Hero background glow: two soft brand/amber blobs that drift slowly behind the grid */
+  .hero-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    pointer-events: none;
+  }
+
+  /* Kinetic category band (M-KINETIC): large outlined names that loop and lean with scroll velocity */
+  .kinetic-item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding-right: clamp(1.25rem, 3vw, 3rem);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-brand-300);
+    transition: color 0.3s var(--ease-out);
+  }
+  .kinetic-item:nth-child(odd) {
+    color: var(--color-white);
+    -webkit-text-stroke: 0;
+  }
+  .kinetic .marquee-group {
+    gap: 0;
+    padding-right: 0;
+  }
+  .kinetic[data-running] {
+    mask-image: none;
+  }
+
+  /* Footer wordmark (M-WORDMARK): decorative; the letters rise as the footer scrolls in */
+  .wordmark {
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.5rem, 15.5vw, 17rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.02));
+    background-clip: text;
+    -webkit-background-clip: text;
+    user-select: none;
+  }
+  .wordmark > span {
+    display: inline-block;
+  }
+
+  /* Follower ring (M-CURSOR), created by the motion engine for fine pointers only */
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid var(--color-brand-500);
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.2s var(--ease-out),
+      width 0.35s var(--ease-emph),
+      height 0.35s var(--ease-emph),
+      background-color 0.35s var(--ease-emph),
+      border-color 0.35s var(--ease-emph);
+    mix-blend-mode: normal;
+  }
+  .cursor-ring[data-visible] {
+    opacity: 1;
+  }
+  .cursor-ring[data-hot] {
+    width: 3.75rem;
+    height: 3.75rem;
+    background-color: rgb(0 154 211 / 0.12);
+    border-color: var(--color-accent-500);
+  }
+  .cursor-ring[data-view] {
+    width: 5.5rem;
+    height: 5.5rem;
+    background-color: var(--color-brand-600);
+    border-color: var(--color-brand-600);
+  }
+  .cursor-ring[data-down] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .cursor-label {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-white);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.35s var(--ease-emph);
+  }
+  .cursor-ring[data-view] .cursor-label {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Route-change curtain (M-CURTAIN): parked off-screen until the motion engine lifts it */
+  [data-curtain] {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    background:
+      linear-gradient(180deg, transparent calc(100% - 6px), var(--color-accent-500) calc(100% - 6px)),
+      var(--color-brand-700);
+    transform: scaleY(0);
+    transform-origin: 50% 0%;
+    pointer-events: none;
+  }
+
+  /* Reading progress bar (M-PROGRESS): a CSS scroll-driven animation, no JavaScript */
+  .scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 70;
+        height: 3px;
+        background: linear-gradient(90deg, var(--color-accent-500), var(--color-brand-500));
+        transform-origin: 0 50%;
+        pointer-events: none;
+        animation: progress-grow linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  /* Flow-diagram steps (M-STEPS): the active step is set by click, focus or scroll position */
+  [data-step][data-active] {
+    background: var(--color-white);
+    border-color: var(--color-accent-500);
+    box-shadow: var(--shadow-raised);
+  }
+  [data-step][data-active] [data-step-index] {
+    background: var(--color-brand-500);
+    color: var(--color-white);
+    border-color: var(--color-brand-500);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
+
+@keyframes hero-media {
+  from {
+    clip-path: inset(10% 12% 10% 12% round 32px);
+  }
+  to {
+    clip-path: inset(0 round 8px);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-12%, 10%, 0) scale(1.15);
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Anything the motion engine has not revealed yet still prints. */
+@media print {
+  [data-reveal],
+  [data-reveal] *,
+  [data-stagger] > * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  header[data-site-header],
+  [data-sticky-actions],
+  .no-print {
+    display: none !important;
+  }
+}

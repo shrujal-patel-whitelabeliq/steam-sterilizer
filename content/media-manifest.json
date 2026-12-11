@@ -1,0 +1,729 @@
+{
+ "2561": {
+  "id": 2561,
+  "group": "brand",
+  "src": "/media/2018/01/logo.png",
+  "width": 937,
+  "height": 192,
+  "bytes": 32380,
+  "mime": "image/png",
+  "title": "logo"
+ },
+ "2564": {
+  "id": 2564,
+  "group": "brand",
+  "src": "/media/2018/01/icon.png",
+  "width": 512,
+  "height": 512,
+  "bytes": 129121,
+  "mime": "image/png",
+  "title": "icon"
+ },
+ "2565": {
+  "id": 2565,
+  "group": "brand",
+  "src": "/media/2018/01/cropped-icon.png",
+  "width": 512,
+  "height": 512,
+  "bytes": 51737,
+  "mime": "image/png",
+  "title": "cropped-icon.png"
+ },
+ "2569": {
+  "id": 2569,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/batch-steam-sterilizer.jpg",
+  "width": 849,
+  "height": 725,
+  "bytes": 859102,
+  "mime": "image/jpeg",
+  "title": "batch-steam-sterilizer"
+ },
+ "2595": {
+  "id": 2595,
+  "group": "brand",
+  "src": "/media/2018/01/logo_white-1.png",
+  "width": 937,
+  "height": 192,
+  "bytes": 20630,
+  "mime": "image/png",
+  "title": "logo_white"
+ },
+ "2599": {
+  "id": 2599,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/batch-steam-sterilizer-1.png",
+  "width": 1171,
+  "height": 914,
+  "bytes": 607388,
+  "mime": "image/png",
+  "title": "batch-steam-sterilizer-1"
+ },
+ "2603": {
+  "id": 2603,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/batch-steam-sterilizer-plan2.png",
+  "width": 1196,
+  "height": 676,
+  "bytes": 124735,
+  "mime": "image/png",
+  "title": "batch-steam-sterilizer-plan2"
+ },
+ "2605": {
+  "id": 2605,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/continuous-steam-sterilizer.jpg",
+  "width": 2089,
+  "height": 1401,
+  "bytes": 97984,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer"
+ },
+ "2609": {
+  "id": 2609,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/eto.jpg",
+  "width": 2221,
+  "height": 924,
+  "bytes": 206484,
+  "mime": "image/jpeg",
+  "title": "eto"
+ },
+ "2615": {
+  "id": 2615,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/semi-continuous-steam-sterilizer.jpg",
+  "width": 1194,
+  "height": 1729,
+  "bytes": 484785,
+  "mime": "image/jpeg",
+  "title": "semi-continuous-steam-sterilizer"
+ },
+ "2617": {
+  "id": 2617,
+  "group": "productPages",
+  "src": "/media/2018/01/semi-continuous-steam-sterilizer-1.png",
+  "width": 981,
+  "height": 1009,
+  "bytes": 474306,
+  "mime": "image/png",
+  "title": "semi-continuous-steam-sterilizer-1"
+ },
+ "2619": {
+  "id": 2619,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/steam-sterilizer.jpg",
+  "width": 1373,
+  "height": 989,
+  "bytes": 67073,
+  "mime": "image/jpeg",
+  "title": "steam-sterilizer"
+ },
+ "2620": {
+  "id": 2620,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/steam-sterilizer-1.jpg",
+  "width": 773,
+  "height": 831,
+  "bytes": 51705,
+  "mime": "image/jpeg",
+  "title": "steam-sterilizer-1"
+ },
+ "2621": {
+  "id": 2621,
+  "group": "hiResOriginals",
+  "src": "/media/2018/01/sterilizer-flow-diagram.jpg",
+  "width": 981,
+  "height": 2102,
+  "bytes": 268961,
+  "mime": "image/jpeg",
+  "title": "sterilizer-flow-diagram"
+ },
+ "2771": {
+  "id": 2771,
+  "group": "brand",
+  "src": "/media/2018/01/icon_white.png",
+  "width": 512,
+  "height": 512,
+  "bytes": 60008,
+  "mime": "image/png",
+  "title": "icon_white"
+ },
+ "2837": {
+  "id": 2837,
+  "group": "productPages",
+  "src": "/media/2018/01/cone-mixture.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 67065,
+  "mime": "image/jpeg",
+  "title": "cone-mixture"
+ },
+ "2847": {
+  "id": 2847,
+  "group": "productPages",
+  "src": "/media/2018/02/769A5317-photo.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 24054,
+  "mime": "image/jpeg",
+  "title": "769A5317-photo"
+ },
+ "2848": {
+  "id": 2848,
+  "group": "productPages",
+  "src": "/media/2018/02/batch-steam-sterilizer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 19941,
+  "mime": "image/jpeg",
+  "title": "batch-steam-sterilizer"
+ },
+ "2849": {
+  "id": 2849,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/batch-steam-sterilizer1.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 71396,
+  "mime": "image/jpeg",
+  "title": "batch-steam-sterilizer1"
+ },
+ "2850": {
+  "id": 2850,
+  "group": "productPages",
+  "src": "/media/2018/02/batch-steam-sterilizer-2.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 27961,
+  "mime": "image/jpeg",
+  "title": "batch-steam-sterilizer-2"
+ },
+ "2851": {
+  "id": 2851,
+  "group": "productPages",
+  "src": "/media/2018/02/batch-steam-sterilizer-3.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 31617,
+  "mime": "image/jpeg",
+  "title": "batch-steam-sterilizer-3"
+ },
+ "2852": {
+  "id": 2852,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/cone-mixture.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 10981,
+  "mime": "image/jpeg",
+  "title": "cone-mixture"
+ },
+ "2853": {
+  "id": 2853,
+  "group": "productPages",
+  "src": "/media/2018/02/continuous-steam-sterilizer-3.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 30914,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer-3"
+ },
+ "2854": {
+  "id": 2854,
+  "group": "productPages",
+  "src": "/media/2018/02/continuous-steam-sterilizer-4.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 26847,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer-4"
+ },
+ "2855": {
+  "id": 2855,
+  "group": "productPages",
+  "src": "/media/2018/02/continuous-steam-sterilizer-333.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 17418,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer-333"
+ },
+ "2856": {
+  "id": 2856,
+  "group": "productPages",
+  "src": "/media/2018/02/conveyor-dryer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 26664,
+  "mime": "image/jpeg",
+  "title": "conveyor-dryer"
+ },
+ "2857": {
+  "id": 2857,
+  "group": "productPages",
+  "src": "/media/2018/02/eto.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 33827,
+  "mime": "image/jpeg",
+  "title": "eto"
+ },
+ "2858": {
+  "id": 2858,
+  "group": "productPages",
+  "src": "/media/2018/02/ribbon-paddle-blender.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 18130,
+  "mime": "image/jpeg",
+  "title": "ribbon-paddle-blender"
+ },
+ "2859": {
+  "id": 2859,
+  "group": "productPages",
+  "src": "/media/2018/02/rotary-dryer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 16559,
+  "mime": "image/jpeg",
+  "title": "rotary-dryer"
+ },
+ "2860": {
+  "id": 2860,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/semi-continuous-steam-sterilizer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 57430,
+  "mime": "image/jpeg",
+  "title": "semi-continuous-steam-sterilizer"
+ },
+ "2861": {
+  "id": 2861,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/semi-continuous-steam-sterilizer-1.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 41860,
+  "mime": "image/jpeg",
+  "title": "semi-continuous-steam-sterilizer-1"
+ },
+ "2862": {
+  "id": 2862,
+  "group": "productPages",
+  "src": "/media/2018/02/steam-sterilizer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 23665,
+  "mime": "image/jpeg",
+  "title": "steam-sterilizer"
+ },
+ "2863": {
+  "id": 2863,
+  "group": "productPages",
+  "src": "/media/2018/02/steam-sterilizer-1.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 33714,
+  "mime": "image/jpeg",
+  "title": "steam-sterilizer-1"
+ },
+ "2864": {
+  "id": 2864,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/vaccum-dryer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 17213,
+  "mime": "image/jpeg",
+  "title": "vaccum-dryer"
+ },
+ "2865": {
+  "id": 2865,
+  "group": "galleryExtras",
+  "src": "/media/2018/02/vaccum-kettle.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 54218,
+  "mime": "image/jpeg",
+  "title": "vaccum-kettle"
+ },
+ "2878": {
+  "id": 2878,
+  "group": "productPages",
+  "src": "/media/2018/02/mbr.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 17925,
+  "mime": "image/jpeg",
+  "title": "mbr"
+ },
+ "2900": {
+  "id": 2900,
+  "group": "productPages",
+  "src": "/media/2018/02/continuous-steam-sterilizer.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 28716,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer"
+ },
+ "2901": {
+  "id": 2901,
+  "group": "productPages",
+  "src": "/media/2018/02/continuous-steam-sterilizer-2.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 59525,
+  "mime": "image/jpeg",
+  "title": "continuous-steam-sterilizer-2"
+ },
+ "2903": {
+  "id": 2903,
+  "group": "productPages",
+  "src": "/media/2018/02/s.s_liquid_mixing.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 14911,
+  "mime": "image/jpeg",
+  "title": "s.s_liquid_mixing"
+ },
+ "2906": {
+  "id": 2906,
+  "group": "productPages",
+  "src": "/media/2018/02/s.s_configural_pump.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 17001,
+  "mime": "image/jpeg",
+  "title": "s.s_configural_pump"
+ },
+ "2909": {
+  "id": 2909,
+  "group": "productPages",
+  "src": "/media/2018/02/vaccum-dryer-1.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 17213,
+  "mime": "image/jpeg",
+  "title": "vaccum-dryer"
+ },
+ "2914": {
+  "id": 2914,
+  "group": "productPages",
+  "src": "/media/2018/02/bottle_pouch.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 22350,
+  "mime": "image/jpeg",
+  "title": "bottle_pouch"
+ },
+ "2918": {
+  "id": 2918,
+  "group": "productPages",
+  "src": "/media/2018/02/chatni-cooking.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 16759,
+  "mime": "image/jpeg",
+  "title": "chatni-cooking"
+ },
+ "2920": {
+  "id": 2920,
+  "group": "productPages",
+  "src": "/media/2018/02/pineaple-skin-remover.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 27697,
+  "mime": "image/jpeg",
+  "title": "pineaple-skin-remover"
+ },
+ "2924": {
+  "id": 2924,
+  "group": "productPages",
+  "src": "/media/2018/02/cont.fruit-vegetable-washer-1.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 28179,
+  "mime": "image/jpeg",
+  "title": "cont.fruit-&-vegetable-washer"
+ },
+ "2927": {
+  "id": 2927,
+  "group": "productPages",
+  "src": "/media/2018/02/material_converyours_packag.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 21546,
+  "mime": "image/jpeg",
+  "title": "material_converyours_packag"
+ },
+ "2929": {
+  "id": 2929,
+  "group": "productPages",
+  "src": "/media/2018/02/cold_room.jpg",
+  "width": 500,
+  "height": 500,
+  "bytes": 15068,
+  "mime": "image/jpeg",
+  "title": "cold_room"
+ },
+ "2950": {
+  "id": 2950,
+  "group": "industryIcons",
+  "src": "/media/2018/02/salad.png",
+  "width": 64,
+  "height": 64,
+  "bytes": 2302,
+  "mime": "image/png",
+  "title": "salad"
+ },
+ "2956": {
+  "id": 2956,
+  "group": "industryIcons",
+  "src": "/media/2018/02/textile.png",
+  "width": 64,
+  "height": 64,
+  "bytes": 2173,
+  "mime": "image/png",
+  "title": "textile"
+ },
+ "2957": {
+  "id": 2957,
+  "group": "industryIcons",
+  "src": "/media/2018/02/fabrication.png",
+  "width": 64,
+  "height": 64,
+  "bytes": 2151,
+  "mime": "image/png",
+  "title": "fabrication"
+ },
+ "2958": {
+  "id": 2958,
+  "group": "industryIcons",
+  "src": "/media/2018/02/chemical.png",
+  "width": 64,
+  "height": 64,
+  "bytes": 1324,
+  "mime": "image/png",
+  "title": "chemical"
+ },
+ "3034": {
+  "id": 3034,
+  "group": "productPages",
+  "src": "/media/2018/02/batch-steam-sterilizer-plan.png",
+  "width": 2043,
+  "height": 964,
+  "bytes": 338375,
+  "mime": "image/png",
+  "title": "batch-steam-sterilizer-plan"
+ },
+ "3086": {
+  "id": 3086,
+  "group": "hiResOriginals",
+  "src": "/media/2018/02/sterilizer-flow-diagram.jpg",
+  "width": 981,
+  "height": 2102,
+  "bytes": 1350898,
+  "mime": "image/jpeg",
+  "title": "sterilizer-flow-diagram"
+ },
+ "3091": {
+  "id": 3091,
+  "group": "hiResOriginals",
+  "src": "/media/2018/02/sterilizer-flow-diagram-1.jpg",
+  "width": 981,
+  "height": 2102,
+  "bytes": 411543,
+  "mime": "image/jpeg",
+  "title": "sterilizer-flow-diagram"
+ },
+ "3093": {
+  "id": 3093,
+  "group": "hiResOriginals",
+  "src": "/media/2018/02/sterilizer-flow-diagram-2.jpg",
+  "width": 700,
+  "height": 700,
+  "bytes": 44043,
+  "mime": "image/jpeg",
+  "title": "sterilizer-flow-diagram"
+ },
+ "3096": {
+  "id": 3096,
+  "group": "productPages",
+  "src": "/media/2018/02/sterilizer-flow-diagram-3.jpg",
+  "width": 500,
+  "height": 900,
+  "bytes": 66949,
+  "mime": "image/jpeg",
+  "title": "sterilizer-flow-diagram"
+ },
+ "3100": {
+  "id": 3100,
+  "group": "hiResOriginals",
+  "src": "/media/2018/02/Untitled-1.jpg",
+  "width": 800,
+  "height": 1075,
+  "bytes": 98045,
+  "mime": "image/jpeg",
+  "title": "Untitled-1"
+ },
+ "3114": {
+  "id": 3114,
+  "group": "clientLogos",
+  "src": "/media/2020/06/bhagwatilogo_loading-1_165e38bc231938d45610a210c03fe8c3.png",
+  "width": 934,
+  "height": 305,
+  "bytes": 14182,
+  "mime": "image/png",
+  "title": "bhagwatilogo_loading-1_165e38bc231938d45610a210c03fe8c3"
+ },
+ "3116": {
+  "id": 3116,
+  "group": "clientLogos",
+  "src": "/media/2020/06/daniorganicsnewlogo.png",
+  "width": 750,
+  "height": 162,
+  "bytes": 17935,
+  "mime": "image/png",
+  "title": "dani+organics+new+logo"
+ },
+ "3117": {
+  "id": 3117,
+  "group": "clientLogos",
+  "src": "/media/2020/06/geo-fresh-organic-gujarat-india.jpg",
+  "width": 333,
+  "height": 250,
+  "bytes": 25014,
+  "mime": "image/jpeg",
+  "title": "geo-fresh-organic-gujarat-india"
+ },
+ "3118": {
+  "id": 3118,
+  "group": "clientLogos",
+  "src": "/media/2020/06/itc-spices.png",
+  "width": 387,
+  "height": 125,
+  "bytes": 9590,
+  "mime": "image/png",
+  "title": "itc-spices"
+ },
+ "3120": {
+  "id": 3120,
+  "group": "clientLogos",
+  "src": "/media/2020/06/jayanti.png",
+  "width": 174,
+  "height": 102,
+  "bytes": 7483,
+  "mime": "image/png",
+  "title": "jayanti"
+ },
+ "3121": {
+  "id": 3121,
+  "group": "clientLogos",
+  "src": "/media/2020/06/kitchen-xpress.png",
+  "width": 258,
+  "height": 220,
+  "bytes": 39695,
+  "mime": "image/png",
+  "title": "kitchen xpress"
+ },
+ "3122": {
+  "id": 3122,
+  "group": "clientLogos",
+  "src": "/media/2020/06/parasspices-logo.png",
+  "width": 150,
+  "height": 125,
+  "bytes": 15530,
+  "mime": "image/png",
+  "title": "parasspices-logo"
+ },
+ "3123": {
+  "id": 3123,
+  "group": "clientLogos",
+  "src": "/media/2020/06/plant-lipids.png",
+  "width": 200,
+  "height": 200,
+  "bytes": 14984,
+  "mime": "image/png",
+  "title": "plant lipids"
+ },
+ "3124": {
+  "id": 3124,
+  "group": "clientLogos",
+  "src": "/media/2020/06/Ramdev-Logo.png",
+  "width": 200,
+  "height": 112,
+  "bytes": 24904,
+  "mime": "image/png",
+  "title": "Ramdev-Logo"
+ },
+ "3125": {
+  "id": 3125,
+  "group": "clientLogos",
+  "src": "/media/2020/06/rc-enterprise.png",
+  "width": 242,
+  "height": 125,
+  "bytes": 12518,
+  "mime": "image/png",
+  "title": "rc-enterprise"
+ },
+ "3126": {
+  "id": 3126,
+  "group": "clientLogos",
+  "src": "/media/2020/06/Satnam-Industries-Logo-square.png",
+  "width": 126,
+  "height": 150,
+  "bytes": 5678,
+  "mime": "image/png",
+  "title": "Satnam-Industries-Logo-square"
+ },
+ "3127": {
+  "id": 3127,
+  "group": "clientLogos",
+  "src": "/media/2020/06/satvam-gujarat-ahmedabad.jpg",
+  "width": 200,
+  "height": 150,
+  "bytes": 9764,
+  "mime": "image/jpeg",
+  "title": "satvam-gujarat-ahmedabad"
+ },
+ "3128": {
+  "id": 3128,
+  "group": "clientLogos",
+  "src": "/media/2020/06/spiceboard.jpg",
+  "width": 500,
+  "height": 150,
+  "bytes": 97934,
+  "mime": "image/jpeg",
+  "title": "spiceboard"
+ },
+ "3129": {
+  "id": 3129,
+  "group": "clientLogos",
+  "src": "/media/2020/06/suruchi-logo.png",
+  "width": 188,
+  "height": 125,
+  "bytes": 20082,
+  "mime": "image/png",
+  "title": "suruchi-logo"
+ },
+ "3130": {
+  "id": 3130,
+  "group": "clientLogos",
+  "src": "/media/2020/06/synthite.png",
+  "width": 154,
+  "height": 125,
+  "bytes": 5551,
+  "mime": "image/png",
+  "title": "synthite"
+ },
+ "video:jb_brothers": {
+  "id": "video:jb_brothers",
+  "group": "video",
+  "src": "/media/2018/02/jb_brothers.mp4",
+  "bytes": 13625034,
+  "mime": "video/mp4"
+ }
+}
