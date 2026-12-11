@@ -18,6 +18,8 @@
 //   data-wordmark            M-WORDMARK decorative footer wordmark, letters rise with the scroll
 //   data-magnetic            M-MAGNET   primary buttons lean towards the pointer (fine pointers)
 //   data-cursor="view"       M-CURSOR   the follower ring shows a "View" label over this element
+//   data-depth-scope         M-DEPTH    inside it, [data-depth] layers shift with the mouse and
+//                                       [data-tilt] tilts in 3D (fine pointers, desktop)
 //
 // Content is never hidden in CSS: only elements that are still below the fold when this runs
 // get a start state, so nothing already on screen flickers. Opacity (not visibility) is used,
@@ -56,6 +58,7 @@ export function setupPageMotion(root: HTMLElement): void {
       if (desktop && finePointer) {
         cursor(cleanups);
         magnetic(cleanups);
+        depth(root, cleanups);
       }
       return () => cleanups.forEach((fn) => fn());
     },
@@ -410,6 +413,53 @@ function magnetic(cleanups: (() => void)[]) {
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
       gsap.set(el, { clearProps: 'transform' });
+    });
+  });
+}
+
+/** Mouse depth: layers move against the pointer by their data-depth factor; [data-tilt] tilts towards it. */
+function depth(root: HTMLElement, cleanups: (() => void)[]) {
+  root.querySelectorAll<HTMLElement>('[data-depth-scope]').forEach((scope) => {
+    const layers = Array.from(scope.querySelectorAll<HTMLElement>('[data-depth]')).map((el) => ({
+      factor: Number(el.dataset.depth) || 0.03,
+      x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3.out' }),
+      y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3.out' }),
+    }));
+    const tilts = Array.from(scope.querySelectorAll<HTMLElement>('[data-tilt]')).map((el) => {
+      gsap.set(el, { transformPerspective: 1200 });
+      return {
+        rx: gsap.quickTo(el, 'rotationX', { duration: 0.9, ease: 'power3.out' }),
+        ry: gsap.quickTo(el, 'rotationY', { duration: 0.9, ease: 'power3.out' }),
+      };
+    });
+    const move = (e: PointerEvent) => {
+      const r = scope.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      layers.forEach((l) => {
+        l.x(-dx * l.factor * 2);
+        l.y(-dy * l.factor * 2);
+      });
+      tilts.forEach((t) => {
+        t.ry((dx / r.width) * 10);
+        t.rx((-dy / r.height) * 8);
+      });
+    };
+    const leave = () => {
+      layers.forEach((l) => {
+        l.x(0);
+        l.y(0);
+      });
+      tilts.forEach((t) => {
+        t.rx(0);
+        t.ry(0);
+      });
+    };
+    scope.addEventListener('pointermove', move);
+    scope.addEventListener('pointerleave', leave);
+    cleanups.push(() => {
+      scope.removeEventListener('pointermove', move);
+      scope.removeEventListener('pointerleave', leave);
     });
   });
 }

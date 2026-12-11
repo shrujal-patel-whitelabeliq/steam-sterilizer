@@ -30,7 +30,7 @@ export default function IndustriesPage() {
       <Section tone="dark">
         <ul data-stagger className="container-site grid gap-4 sm:grid-cols-2">
           {INDUSTRIES.map((ind) => (
-            <li key={ind.slug} id={ind.slug} className="flex flex-col gap-8 rounded-md border border-white/10 bg-ink-850 p-8 sm:p-10">
+            <li key={ind.slug} id={ind.slug} className="flex flex-col gap-8 rounded-md border border-white/10 bg-night-900 p-8 sm:p-10">
               <Image src={ind.icon.src} alt="" width={ind.icon.width} height={ind.icon.height} className="size-16 sm:size-20" />
               <div>
                 <h2 className="text-h2">{ind.name}</h2>

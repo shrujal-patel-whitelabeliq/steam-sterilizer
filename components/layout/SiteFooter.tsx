@@ -11,7 +11,7 @@ export function SiteFooter() {
   // Decision D16: the © line shows the current year (resolved at build time).
   const year = new Date().getFullYear();
   return (
-    <footer id="site-footer" className="bg-ink-950 text-[0.9375rem] text-ink-300">
+    <footer id="site-footer" className="bg-night-950 text-[0.9375rem] text-ink-300">
       <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
         <div className="lg:col-span-4">
           <Link href="/" aria-label="JB Brothers, home" className="inline-block">
@@ -25,13 +25,13 @@ export function SiteFooter() {
               {CONTACT.footerAddress[1]}
             </p>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-              <dt className="text-ink-500">Phone</dt>
+              <dt className="text-mist-400">Phone</dt>
               <dd>
                 <a href={CONTACT.phone.href} className={linkClass}>
                   {CONTACT.phone.label}
                 </a>
               </dd>
-              <dt className="text-ink-500">Mobile</dt>
+              <dt className="text-mist-400">Mobile</dt>
               <dd>
                 <a href={CONTACT.mobile.numbers[0].href} className={linkClass}>
                   {CONTACT.mobile.numbers[0].label}
@@ -41,7 +41,7 @@ export function SiteFooter() {
                   {CONTACT.mobile.numbers[1].label}
                 </a>
               </dd>
-              <dt className="text-ink-500">Email</dt>
+              <dt className="text-mist-400">Email</dt>
               <dd>
                 <a href={`mailto:${CONTACT.emailFooter}`} className={`${linkClass} break-all`}>
                   {CONTACT.emailFooter}

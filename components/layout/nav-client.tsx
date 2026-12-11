@@ -8,8 +8,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn';
 
 export const navItemClasses = cn(
-  'group relative inline-flex h-full items-center gap-1.5 px-3 font-display text-[0.9375rem] font-medium text-ink-850 transition-colors duration-150',
-  'hover:text-brand-500 data-active:text-brand-500 aria-expanded:text-brand-500',
+  'group relative inline-flex h-full items-center gap-1.5 px-3 font-display text-[0.9375rem] font-medium text-white transition-colors duration-150',
+  'hover:text-accent-300 data-active:text-accent-300 aria-expanded:text-accent-300',
   'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent-500 after:transition-transform after:duration-200',
   'data-active:after:scale-x-100',
 );
@@ -32,7 +32,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       <header
         data-site-header
         data-condensed={condensed ? '' : undefined}
-        className="group/header fixed inset-x-0 top-0 z-50 h-20 border-b border-line bg-white transition-[height,box-shadow,border-color] duration-200 ease-out data-condensed:h-16 data-condensed:border-transparent data-condensed:shadow-header"
+        className="group/header fixed inset-x-0 top-0 z-50 h-20 border-b border-white/10 bg-night-950/75 backdrop-blur-xl transition-[height,box-shadow,border-color] duration-200 ease-out data-condensed:h-16 data-condensed:border-transparent data-condensed:shadow-header"
       >
         {children}
       </header>
@@ -218,7 +218,7 @@ export function MobileNav({ children, logo }: { children: ReactNode; logo: React
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-brand-700 hover:bg-brand-50 lg:hidden"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-white hover:bg-white/[0.04] lg:hidden"
       >
         <Menu aria-hidden="true" className="size-5" strokeWidth={1.75} />
         Menu
@@ -226,7 +226,7 @@ export function MobileNav({ children, logo }: { children: ReactNode; logo: React
       <a
         href="#site-footer"
         data-no-js
-        className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-brand-700 lg:hidden"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-white lg:hidden"
       >
         <Menu aria-hidden="true" className="size-5" strokeWidth={1.75} />
         Menu
@@ -241,13 +241,13 @@ export function MobileNav({ children, logo }: { children: ReactNode; logo: React
           if ((e.target as HTMLElement).closest('a')) setOpen(false);
         }}
       >
-        <div className="sticky top-0 z-10 border-b border-line bg-white">
+        <div className="sticky top-0 z-10 border-b border-white/10 bg-night-800">
           <div className="container-site flex h-20 items-center justify-between gap-4">
             {logo}
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-brand-700 hover:bg-brand-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-display text-sm font-medium text-white hover:bg-white/[0.04]"
             >
               <X aria-hidden="true" className="size-5" strokeWidth={1.75} />
               Close

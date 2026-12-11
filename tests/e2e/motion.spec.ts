@@ -67,15 +67,14 @@ test.describe('with motion', () => {
     expect(hidden).toEqual([]);
   });
 
-  test('the client logo loop can be paused', async ({ page }) => {
+  test('the client logo loop runs and has no play/pause buttons', async ({ page }) => {
     await page.goto('/');
     await motionReady(page, '/');
     const marquee = page.locator('[data-marquee]:not([data-kinetic])');
     await marquee.scrollIntoViewIfNeeded();
     await expect(marquee).toHaveAttribute('data-running', '');
-    await page.getByRole('button', { name: 'Pause logos' }).click();
-    await expect(marquee).toHaveAttribute('data-paused', '');
-    await expect(page.getByRole('button', { name: 'Play logos' })).toBeVisible();
+    // The play/pause controls were removed at the client's request (2026-12-11).
+    await expect(page.getByRole('button', { name: /pause|play (logos|animation|moving)/i })).toHaveCount(0);
     // Clones are hidden from assistive technology and the tab order.
     const clones = marquee.locator('[aria-hidden="true"][inert]');
     expect(await clones.count()).toBeGreaterThan(0);

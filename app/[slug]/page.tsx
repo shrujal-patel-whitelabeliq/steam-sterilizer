@@ -56,8 +56,8 @@ export default async function CompanyPageRoute({ params }: Params) {
 
           {page.slug === 'export' && (
             <div className="mt-8 space-y-4">
-              <p className="rounded-md border border-dashed border-accent-300 bg-accent-50 px-5 py-4 text-[0.9375rem] text-ink-850">
-                <span className="font-medium text-accent-900">Email address missing.</span> This page doesn’t give the address to write to yet. Until
+              <p className="rounded-md border border-dashed border-accent-300 bg-accent-500/10 px-5 py-4 text-[0.9375rem] text-white">
+                <span className="font-medium text-accent-200">Email address missing.</span> This page doesn’t give the address to write to yet. Until
                 it does, please use the published contact details below.
               </p>
               <ContactFallback product="Export" />

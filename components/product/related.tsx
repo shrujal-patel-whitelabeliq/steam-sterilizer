@@ -16,12 +16,12 @@ export function RelatedNote({ basis, sourceName, product, tone }: { basis: strin
         <div className="lg:col-span-7">
           <SectionHeading id="related-title" eyebrow="Related" title="Also available" />
           <figure className="mt-8" data-reveal>
-            <blockquote className="border-l-2 border-accent-500 pl-5 text-lg leading-relaxed text-ink-850">
+            <blockquote className="border-l-2 border-accent-500 pl-5 text-lg leading-relaxed text-white">
               <p>
                 <InlineText text={basis} />
               </p>
             </blockquote>
-            <figcaption className="mt-3 pl-5 text-sm text-ink-600">From the {sourceName} specifications</figcaption>
+            <figcaption className="mt-3 pl-5 text-sm text-mist-300">From the {sourceName} specifications</figcaption>
           </figure>
         </div>
         <div className="lg:col-span-5">

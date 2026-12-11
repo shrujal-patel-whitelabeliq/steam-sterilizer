@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode, Ref } from 'react';
 import { cn } from '@/lib/cn';
 
 const control =
-  'mt-2 block w-full rounded-sm border border-ink-600 bg-white px-4 text-base text-ink-850 placeholder:text-ink-600 transition-[border-color,box-shadow] duration-150 hover:border-brand-500 focus-visible:border-brand-500 aria-invalid:border-error aria-invalid:border-2';
+  'mt-2 block w-full rounded-sm border border-white/25 bg-night-800 px-4 text-base text-white placeholder:text-mist-300 transition-[border-color,box-shadow] duration-150 hover:border-white/45 focus-visible:border-white/45 aria-invalid:border-error aria-invalid:border-2';
 
 interface FieldBase {
   id: string;
@@ -22,12 +22,12 @@ function describedBy(id: string, hint?: string, error?: string) {
 function Label({ id, label, required, hint, error }: FieldBase) {
   return (
     <>
-      <label htmlFor={id} className="block font-display text-[0.9375rem] font-medium text-brand-800">
+      <label htmlFor={id} className="block font-display text-[0.9375rem] font-medium text-white">
         {label}
-        <span className="font-sans text-sm font-normal text-ink-600"> {required ? '(required)' : '(optional)'}</span>
+        <span className="font-sans text-sm font-normal text-mist-300"> {required ? '(required)' : '(optional)'}</span>
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-ink-600">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-mist-300">
           {hint}
         </p>
       )}
@@ -124,12 +124,12 @@ export function Honeypot({ id }: { id: string }) {
 /** Receives focus after a failed submission and links to each field with an error. */
 export function ErrorSummary({ errors, message, ref }: { errors: { href: string; message: string }[]; message?: string; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div ref={ref} tabIndex={-1} role="group" aria-labelledby="error-summary-title" className="rounded-md border-2 border-error bg-white p-5 focus-visible:outline-offset-4">
+    <div ref={ref} tabIndex={-1} role="group" aria-labelledby="error-summary-title" className="rounded-md border-2 border-error bg-night-800 p-5 focus-visible:outline-offset-4">
       <h3 id="error-summary-title" className="flex items-center gap-2 font-display text-lg font-medium text-error">
         <AlertCircle aria-hidden="true" className="size-5" strokeWidth={2} />
         There is a problem
       </h3>
-      {message && <p className="mt-2 text-ink-850">{message}</p>}
+      {message && <p className="mt-2 text-white">{message}</p>}
       {errors.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {errors.map((e) => (
@@ -147,12 +147,12 @@ export function ErrorSummary({ errors, message, ref }: { errors: { href: string;
 
 export function SuccessMessage({ title, children, ref }: { title: string; children?: ReactNode; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div ref={ref} tabIndex={-1} role="status" className="rounded-md border-2 border-success bg-white p-6">
+    <div ref={ref} tabIndex={-1} role="status" className="rounded-md border-2 border-success bg-night-800 p-6">
       <p className="flex items-center gap-2 font-display text-lg font-medium text-success">
         <CheckCircle2 aria-hidden="true" className="size-6" strokeWidth={1.75} />
         {title}
       </p>
-      {children && <div className="mt-2 text-ink-850">{children}</div>}
+      {children && <div className="mt-2 text-white">{children}</div>}
     </div>
   );
 }

@@ -25,7 +25,7 @@ export default function ContactPage() {
           Contact details
         </h2>
         <ContactCards />
-        <p className="mt-6 text-[0.9375rem] text-ink-600">
+        <p className="mt-6 text-[0.9375rem] text-mist-300">
           Have a comment about our products or service?{' '}
           <Link href="/feedback/" className="link">
             Send feedback

@@ -147,7 +147,7 @@ export default function Lightbox({
                     quality={85}
                     className={cn(
                       zoom ? 'h-auto w-auto max-w-none' : 'h-auto max-h-full w-auto max-w-full object-contain',
-                      image.kind !== 'photo' && 'bg-white',
+                      image.kind !== 'photo' && 'bg-night-800',
                     )}
                   />
                 </m.div>

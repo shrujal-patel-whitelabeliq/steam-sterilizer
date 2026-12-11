@@ -19,7 +19,7 @@ const rise = (i: number) => ({ ['--rise-index' as string]: i });
 export function ProductHero({ product, category, crumbs }: { product: Product; category: Category; crumbs: Crumb[] }) {
   const onRequest = product.status === 'details-on-request';
   return (
-    <div className="border-b border-line bg-white">
+    <div className="border-b border-white/10 bg-night-800">
       <div className="container-site pt-7 pb-12 lg:pb-16">
         <Breadcrumbs items={crumbs} />
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8">
@@ -48,7 +48,7 @@ export function ProductHero({ product, category, crumbs }: { product: Product; c
             {product.images.length ? (
               <ProductMedia images={product.images} productName={product.name} />
             ) : (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-white/10">
                 <ProductPlaceholderTile name={product.name} className="p-8 [&>span]:text-3xl" />
               </div>
             )}

@@ -23,7 +23,7 @@ export function EnquirySection({
   /** Off on the Contact page itself. */
   contactLink?: boolean;
 }) {
-  const link = 'text-brand-500 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500';
+  const link = 'text-accent-300 underline decoration-white/30 underline-offset-4 hover:decoration-accent-400';
   return (
     <Section id={id} tone={tone} aria-labelledby={`${id}-title`} className="no-print">
       <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -37,7 +37,7 @@ export function EnquirySection({
           <dl className="mt-8 space-y-4 text-[0.9375rem]" data-reveal>
             <div className="flex gap-3">
               <dt>
-                <Phone aria-hidden="true" className="mt-0.5 size-5 text-accent-700" strokeWidth={1.75} />
+                <Phone aria-hidden="true" className="mt-0.5 size-5 text-accent-300" strokeWidth={1.75} />
                 <span className="sr-only">Phone</span>
               </dt>
               <dd>
@@ -48,7 +48,7 @@ export function EnquirySection({
             </div>
             <div className="flex gap-3">
               <dt>
-                <Smartphone aria-hidden="true" className="mt-0.5 size-5 text-accent-700" strokeWidth={1.75} />
+                <Smartphone aria-hidden="true" className="mt-0.5 size-5 text-accent-300" strokeWidth={1.75} />
                 <span className="sr-only">Mobile</span>
               </dt>
               <dd>
@@ -64,7 +64,7 @@ export function EnquirySection({
             {contactLink && (
               <div className="flex gap-3">
                 <dt>
-                  <Mail aria-hidden="true" className="mt-0.5 size-5 text-accent-700" strokeWidth={1.75} />
+                  <Mail aria-hidden="true" className="mt-0.5 size-5 text-accent-300" strokeWidth={1.75} />
                   <span className="sr-only">Contact page</span>
                 </dt>
                 <dd>
@@ -89,7 +89,7 @@ export function StickyActionBar() {
   return (
     <div
       data-sticky-actions
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-18px_rgb(24_21_56/0.35)] backdrop-blur-sm lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-night-800/95 px-4 py-3 shadow-[0_-8px_24px_-18px_rgb(24_21_56/0.35)] backdrop-blur-sm lg:hidden"
     >
       <div className="mx-auto flex max-w-xl gap-3">
         <ButtonLink href={CONTACT.phone.href} variant="secondary" className="flex-1">

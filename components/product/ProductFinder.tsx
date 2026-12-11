@@ -31,13 +31,13 @@ export function ProductFinder({ index, categories }: { index: FinderEntry[]; cat
   return (
     <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
-        <div className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
           <form role="search" className="w-full max-w-xl" action="/products/" method="get" onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="finder-q" className="block font-display font-medium text-brand-800">
+            <label htmlFor="finder-q" className="block font-display font-medium text-white">
               Search products
             </label>
             <div className="relative mt-2">
-              <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-600" strokeWidth={1.75} />
+              <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-mist-300" strokeWidth={1.75} />
               <input
                 id="finder-q"
                 name="q"
@@ -48,13 +48,13 @@ export function ProductFinder({ index, categories }: { index: FinderEntry[]; cat
                 autoComplete="off"
                 enterKeyHint="search"
                 aria-describedby="finder-count"
-                className="min-h-12 w-full rounded-sm border border-ink-600 bg-white pr-12 pl-12 text-base text-ink-850 placeholder:text-ink-600 hover:border-brand-500 focus-visible:border-brand-500"
+                className="min-h-12 w-full rounded-sm border border-white/25 bg-night-800 pr-12 pl-12 text-base text-white placeholder:text-mist-300 hover:border-white/45 focus-visible:border-white/45"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => update('')}
-                  className="absolute top-1/2 right-1 grid size-10 -translate-y-1/2 place-items-center rounded-sm text-ink-600 hover:bg-brand-50 hover:text-brand-600"
+                  className="absolute top-1/2 right-1 grid size-10 -translate-y-1/2 place-items-center rounded-sm text-mist-300 hover:bg-white/[0.04] hover:text-brand-200"
                 >
                   <X aria-hidden="true" className="size-5" strokeWidth={1.75} />
                   <span className="sr-only">Clear search</span>
@@ -62,7 +62,7 @@ export function ProductFinder({ index, categories }: { index: FinderEntry[]; cat
               )}
             </div>
           </form>
-          <p id="finder-count" role="status" className="text-[0.9375rem] text-ink-600">
+          <p id="finder-count" role="status" className="text-[0.9375rem] text-mist-300">
             {terms.length ? `${results.length} of ${index.length} products match “${query.trim()}”` : `${index.length} products in ${categories.length} categories`}
           </p>
         </div>
@@ -86,14 +86,14 @@ export function ProductFinder({ index, categories }: { index: FinderEntry[]; cat
               </AnimatePresence>
             </ul>
           ) : (
-            <div className="mt-10 rounded-md border border-line bg-surface p-8">
+            <div className="mt-10 rounded-md border border-white/10 bg-night-900 p-8">
               <h2 className="text-h3">No products match “{query.trim()}”</h2>
-              <p className="mt-3 text-ink-600">Try a shorter word, or browse the categories below.</p>
+              <p className="mt-3 text-mist-300">Try a shorter word, or browse the categories below.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <button type="button" onClick={() => update('')} className="inline-flex min-h-11 items-center rounded-sm bg-brand-500 px-5 font-display text-sm font-medium text-white hover:bg-brand-600">
                   Show all products
                 </button>
-                <Link href="/contact/#enquiry" className="inline-flex min-h-11 items-center rounded-sm border border-brand-500 px-5 font-display text-sm font-medium text-brand-500 hover:bg-brand-50">
+                <Link href="/contact/#enquiry" className="inline-flex min-h-11 items-center rounded-sm border border-white/45 px-5 font-display text-sm font-medium text-accent-300 hover:bg-white/[0.04]">
                   Ask about a product
                 </Link>
               </div>
@@ -104,15 +104,15 @@ export function ProductFinder({ index, categories }: { index: FinderEntry[]; cat
             {categories.map((c) => {
               const items = index.filter((p) => p.categorySlug === c.slug);
               return (
-                <section key={c.slug} id={c.slug} aria-labelledby={`${c.slug}-title`} className="border-b border-line py-10 last:border-b-0">
+                <section key={c.slug} id={c.slug} aria-labelledby={`${c.slug}-title`} className="border-b border-white/10 py-10 last:border-b-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h2 id={`${c.slug}-title`} className="text-h3">
                       {c.name}
-                      <span className="ml-3 font-sans text-base font-normal text-ink-600">
+                      <span className="ml-3 font-sans text-base font-normal text-mist-300">
                         {items.length} {items.length === 1 ? 'product' : 'products'}
                       </span>
                     </h2>
-                    <Link href={`/products/${c.slug}/`} className="font-display text-sm font-medium text-brand-500 underline-offset-4 hover:underline">
+                    <Link href={`/products/${c.slug}/`} className="font-display text-sm font-medium text-accent-300 underline-offset-4 hover:underline">
                       View category
                     </Link>
                   </div>

@@ -6,11 +6,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'inve
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700',
-  secondary: 'border border-brand-500 bg-white text-brand-500 hover:bg-brand-50 active:bg-brand-100',
+  // Dark theme (2026-12-11): indigo fill with a soft glow; white text stays ≥ 5:1 in every state.
+  primary:
+    'bg-brand-500 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),0_12px_32px_-12px_rgb(0_154_211/0.55)] hover:bg-brand-400 active:bg-brand-600',
+  secondary: 'border border-white/30 bg-transparent text-white hover:border-white hover:bg-white/[0.06] active:bg-white/[0.1]',
   // Cyan fill takes ink text: white on #009AD3 fails contrast (brand-guidelines §2.4).
-  accent: 'bg-accent-500 text-ink-950 hover:bg-accent-400 active:bg-accent-300',
-  ghost: 'text-brand-500 hover:bg-brand-50 active:bg-brand-100',
+  accent: 'bg-accent-500 text-night-950 hover:bg-accent-400 active:bg-accent-300',
+  ghost: 'text-accent-300 hover:bg-white/[0.06] active:bg-white/[0.1]',
   inverse: 'bg-white text-brand-700 hover:bg-brand-50 active:bg-brand-100',
   'outline-inverse': 'border border-white/40 text-white hover:border-white hover:bg-white/10',
 };
@@ -24,7 +26,7 @@ const SIZES: Record<ButtonSize, string> = {
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string) {
   return cn(
     'inline-flex items-center justify-center gap-2 rounded-sm font-display font-medium leading-tight tracking-[0.01em]',
-    'transition-[background-color,color,border-color] duration-150 ease-out select-none',
+    'transition-[background-color,color,border-color,box-shadow] duration-200 ease-out select-none',
     'disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-[1.125em] [&_svg]:shrink-0',
     VARIANTS[variant],
     SIZES[size],

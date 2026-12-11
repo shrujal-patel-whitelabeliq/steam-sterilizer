@@ -14,8 +14,8 @@ export function CategoryCard({ category, headingLevel = 3, className }: { catego
     <article
       data-cursor="view"
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1',
-        'hover:border-brand-200 hover:shadow-raised has-[a:focus-visible]:border-brand-300',
+        'group relative flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-night-800 transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1',
+        'hover:border-white/15 hover:shadow-raised has-[a:focus-visible]:border-white/25',
         className,
       )}
     >
@@ -39,13 +39,13 @@ export function CategoryCard({ category, headingLevel = 3, className }: { catego
               {category.name}
             </Link>
           </Heading>
-          <p className="mt-1 text-sm text-ink-600">
+          <p className="mt-1 text-sm text-mist-300">
             {count} {count === 1 ? 'product' : 'products'}
           </p>
         </div>
         <span
           aria-hidden="true"
-          className="hidden size-10 shrink-0 place-items-center rounded-pill border border-line text-brand-500 transition-colors duration-150 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white sm:grid"
+          className="hidden size-10 shrink-0 place-items-center rounded-pill border border-white/10 text-accent-300 transition-colors duration-150 group-hover:border-white/45 group-hover:bg-brand-500 group-hover:text-white sm:grid"
         >
           <ArrowRight className="size-4" strokeWidth={1.75} />
         </span>
@@ -57,7 +57,7 @@ export function CategoryCard({ category, headingLevel = 3, className }: { catego
 /** Links to the listing and each category page. Plain links (not tabs); the current one is marked. */
 export function CategoryChips({ current, label = 'Product categories', className }: { current?: string; label?: string; className?: string }) {
   const chip =
-    'inline-flex min-h-10 items-center rounded-pill border px-4 font-display text-sm font-medium transition-colors duration-150 border-line bg-white text-ink-850 hover:border-brand-300 hover:text-brand-500 aria-[current=page]:border-brand-500 aria-[current=page]:bg-brand-500 aria-[current=page]:text-white';
+    'inline-flex min-h-10 items-center rounded-pill border px-4 font-display text-sm font-medium transition-colors duration-150 border-white/10 bg-night-800 text-white hover:border-white/25 hover:text-accent-300 aria-[current=page]:border-white/45 aria-[current=page]:bg-brand-500 aria-[current=page]:text-white';
   return (
     <nav aria-label={label} className={className}>
       <ul className="flex flex-wrap gap-2">

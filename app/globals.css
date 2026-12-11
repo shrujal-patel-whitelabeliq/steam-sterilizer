@@ -48,12 +48,20 @@
   --color-ink-500: #999999;
   --color-ink-300: #c8c8cc;
   --color-line: #e3e2ee;
+
+  /* Dark theme surfaces (2026-12-11 revision): deep indigo-black, derived from brand indigo */
+  --color-night-950: #08071a;
+  --color-night-900: #0d0b24;
+  --color-night-800: #14112f;
+  --color-night-700: #1d1940;
+  --color-mist-300: #bdbbd2;
+  --color-mist-400: #9c9ab8;
   --color-surface: #f3f3f8;
   --color-photo: #efefef;
 
   /* Form feedback (functional, AA on white) */
-  --color-error: #b42318;
-  --color-success: #067647;
+  --color-error: #ff9b8f;
+  --color-success: #6ee7a8;
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
@@ -63,8 +71,8 @@
   --radius-md: 8px;
   --radius-pill: 999px;
 
-  --shadow-raised: 0 1px 2px rgb(24 21 56 / 0.06), 0 12px 32px -16px rgb(24 21 56 / 0.28);
-  --shadow-header: 0 1px 0 rgb(24 21 56 / 0.06), 0 8px 24px -18px rgb(24 21 56 / 0.35);
+  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -24px rgb(0 154 211 / 0.35);
+  --shadow-header: 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 32px -20px rgb(0 0 0 / 0.8);
 
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-emph: cubic-bezier(0.22, 1, 0.36, 1);
@@ -150,8 +158,9 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--color-ink-850);
-    background: var(--color-white);
+    color: var(--color-mist-300);
+    background: var(--color-night-950);
+    color-scheme: dark;
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -199,7 +208,7 @@
   h6 {
     font-family: var(--font-display);
     font-weight: 500;
-    color: var(--color-brand-800);
+    color: var(--color-white);
     text-wrap: balance;
   }
   strong,
@@ -220,8 +229,8 @@
     border-radius: 2px;
   }
   ::selection {
-    background: var(--color-accent-100);
-    color: var(--color-brand-900);
+    background: var(--color-accent-500);
+    color: var(--color-white);
   }
   button,
   [role='button'],
@@ -252,9 +261,9 @@
 @layer components {
   /* Inline links in running text */
   .link {
-    color: var(--color-brand-500);
+    color: var(--color-accent-300);
     text-decoration-line: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-brand-500) 35%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-accent-300) 40%, transparent);
     transition: text-decoration-color 0.15s var(--ease-out);
   }
   .link:hover {
@@ -274,13 +283,13 @@
     font-size: 1.0625rem;
     line-height: 1.35;
     letter-spacing: 0.02em;
-    color: var(--color-brand-700);
+    color: var(--color-white);
   }
   .spec > :first-child {
     margin-top: 0;
   }
   .spec p {
-    color: var(--color-ink-850);
+    color: var(--color-mist-300);
   }
   .spec ul,
   .spec ol {
@@ -292,11 +301,11 @@
   .spec > ol > li {
     position: relative;
     padding: 0.7rem 0 0.7rem 1.75rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
   }
   .spec > ul > li:first-child,
   .spec > ol > li:first-child {
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
   }
   .spec > ul > li::before {
     content: '';
@@ -322,7 +331,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: 0.875rem;
-    color: var(--color-accent-700);
+    color: var(--color-accent-300);
   }
   .spec li ul,
   .spec li ol {
@@ -339,7 +348,7 @@
     top: 0.95rem;
     width: 0.45rem;
     height: 1px;
-    background: var(--color-brand-400);
+    background: var(--color-brand-300);
   }
   .spec .spec-details {
     margin-top: 0.5rem;
@@ -353,7 +362,7 @@
   }
   .spec th,
   .spec td {
-    border: 1px solid var(--color-line);
+    border: 1px solid rgb(255 255 255 / 0.1);
     padding: 0.5rem 0.75rem;
     text-align: left;
     vertical-align: top;
@@ -415,7 +424,8 @@
     height: 100dvh;
     padding: 0;
     border: 0;
-    background: var(--color-white);
+    background: var(--color-night-900);
+    color: var(--color-mist-300);
     overscroll-behavior: contain;
   }
   dialog.lightbox {
@@ -531,6 +541,37 @@
     }
   }
 
+  /* Floating objects and rotating badge (M-OBJECTS, M-BADGE). CSS only; the motion engine adds
+     mouse depth on the wrappers. The pause button and reduced motion both stop them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .float-a {
+      animation: float-a 7s ease-in-out infinite;
+    }
+    .float-b {
+      animation: float-b 9s ease-in-out infinite;
+    }
+    .float-slow {
+      animation: float-b 16s ease-in-out infinite;
+    }
+    .spin-slow {
+      animation: spin 40s linear infinite;
+    }
+    .spin-mid {
+      animation: spin 18s linear infinite reverse;
+    }
+    .badge-spin {
+      animation: spin 16s linear infinite;
+    }
+  }
+  html[data-motion-paused] .float-a,
+  html[data-motion-paused] .float-b,
+  html[data-motion-paused] .float-slow,
+  html[data-motion-paused] .spin-slow,
+  html[data-motion-paused] .spin-mid,
+  html[data-motion-paused] .badge-spin,
+  html[data-motion-paused] .hero-glow {
+    animation-play-state: paused;
+  }
   /* Hero background glow: two soft brand/amber blobs that drift slowly behind the grid */
   .hero-glow {
     position: absolute;
@@ -597,7 +638,7 @@
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border: 1.5px solid var(--color-brand-500);
+    border: 1.5px solid rgb(255 255 255 / 0.7);
     border-radius: 9999px;
     pointer-events: none;
     opacity: 0;
@@ -621,8 +662,8 @@
   .cursor-ring[data-view] {
     width: 5.5rem;
     height: 5.5rem;
-    background-color: var(--color-brand-600);
-    border-color: var(--color-brand-600);
+    background-color: var(--color-accent-500);
+    border-color: var(--color-accent-500);
   }
   .cursor-ring[data-down] {
     width: 1.75rem;
@@ -683,7 +724,7 @@
 
   /* Flow-diagram steps (M-STEPS): the active step is set by click, focus or scroll position */
   [data-step][data-active] {
-    background: var(--color-white);
+    background: var(--color-night-700);
     border-color: var(--color-accent-500);
     box-shadow: var(--shadow-raised);
   }
@@ -719,6 +760,24 @@
 @keyframes hero-zoom {
   from {
     transform: scale(1.3);
+  }
+}
+
+@keyframes float-a {
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+@keyframes float-b {
+  50% {
+    transform: translate3d(10px, 14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

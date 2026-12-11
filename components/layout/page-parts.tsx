@@ -21,7 +21,7 @@ export function Breadcrumbs({ items, tone = 'light' }: { items: Crumb[]; tone?: 
   return (
     <>
       <nav aria-label="Breadcrumb">
-        <ol className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta', tone === 'dark' ? 'text-brand-200' : 'text-ink-600')}>
+        <ol className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-1 text-meta', tone === 'dark' ? 'text-brand-200' : 'text-mist-300')}>
           {items.map((c, i) => {
             const last = i === items.length - 1;
             return (
@@ -32,7 +32,7 @@ export function Breadcrumbs({ items, tone = 'light' }: { items: Crumb[]; tone?: 
                   aria-current={last ? 'page' : undefined}
                   className={cn(
                     'inline-flex min-h-6 items-center underline-offset-4 hover:underline',
-                    last && (tone === 'dark' ? 'text-white' : 'text-ink-850'),
+                    last && (tone === 'dark' ? 'text-white' : 'text-white'),
                   )}
                 >
                   {c.name}
@@ -64,7 +64,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-line bg-surface">
+    <div className="relative overflow-hidden border-b border-white/10 bg-night-900">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-[linear-gradient(var(--color-brand-100)_1px,transparent_1px),linear-gradient(90deg,var(--color-brand-100)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:linear-gradient(90deg,transparent,#000_60%)] opacity-70 md:block"
@@ -82,7 +82,7 @@ export function PageHeader({
               {title}
             </h1>
             {intro && (
-              <div className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-600" data-hero-rise style={{ ['--rise-index' as string]: 2 }}>
+              <div className="mt-5 max-w-2xl text-lg leading-relaxed text-mist-300" data-hero-rise style={{ ['--rise-index' as string]: 2 }}>
                 {intro}
               </div>
             )}

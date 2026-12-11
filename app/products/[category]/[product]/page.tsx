@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Params) {
       <ProductHero product={p} category={cat} crumbs={crumbs} />
 
       {p.status === 'complete' && (
-        <section id="specifications" aria-labelledby="specifications-title" className="section-y bg-white">
+        <section id="specifications" aria-labelledby="specifications-title" className="section-y bg-night-800">
           <div className="container-site grid gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-8">
               <h2 id="specifications-title" className="text-h2">
@@ -71,9 +71,9 @@ export default async function ProductPage({ params }: Params) {
             </div>
             {/* A plain block, not an <aside>: a complementary landmark may not sit inside the section. */}
             <div className="hidden lg:col-span-4 lg:block">
-              <div className="sticky top-28 rounded-md border border-line bg-surface p-6">
-                <p className="font-display text-h4 text-brand-800">Ask about the {p.name}</p>
-                <p className="mt-2 text-[0.9375rem] text-ink-600">Send an enquiry or call {CONTACT.phone.label}.</p>
+              <div className="sticky top-28 rounded-md border border-white/10 bg-night-900 p-6">
+                <p className="font-display text-h4 text-white">Ask about the {p.name}</p>
+                <p className="mt-2 text-[0.9375rem] text-mist-300">Send an enquiry or call {CONTACT.phone.label}.</p>
                 <div className="mt-5 grid gap-3">
                   <ButtonLink href="#enquiry">Send an enquiry</ButtonLink>
                   <ButtonLink href={CONTACT.phone.href} variant="secondary">

@@ -13,12 +13,12 @@ export function ProductPlaceholderTile({ name, className }: { name: string; clas
     <div
       aria-hidden="true"
       className={cn(
-        'absolute inset-0 flex items-end bg-surface p-5',
+        'absolute inset-0 flex items-end bg-night-900 p-5',
         'bg-[linear-gradient(var(--color-brand-100)_1px,transparent_1px),linear-gradient(90deg,var(--color-brand-100)_1px,transparent_1px)] bg-[size:24px_24px]',
         className,
       )}
     >
-      <span className="font-display text-xl leading-tight font-medium text-brand-400">{name}</span>
+      <span className="font-display text-xl leading-tight font-medium text-brand-300">{name}</span>
     </div>
   );
 }
@@ -50,8 +50,8 @@ export function ProductCard({
     <article
       data-cursor="view"
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1',
-        'hover:border-brand-200 hover:shadow-raised has-[a:focus-visible]:border-brand-300',
+        'group relative flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-night-800 transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1',
+        'hover:border-white/15 hover:shadow-raised has-[a:focus-visible]:border-white/25',
         className,
       )}
     >
@@ -75,7 +75,7 @@ export function ProductCard({
         )}
       </div>
       <div className={cn('flex flex-1 flex-col', size === 'lg' ? 'p-6' : 'p-5')}>
-        {showCategory && <p className="eyebrow text-accent-700">{product.categoryName}</p>}
+        {showCategory && <p className="eyebrow text-accent-300">{product.categoryName}</p>}
         <Heading className={cn(size === 'lg' ? 'text-h3' : 'text-h4', showCategory && 'mt-2')}>
           <Link
             href={product.href}
@@ -85,11 +85,11 @@ export function ProductCard({
           </Link>
         </Heading>
         {showSpec && product.spec && (
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist-300">
             <InlineText text={product.spec} />
           </p>
         )}
-        <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-5 font-display text-sm font-medium text-brand-500">
+        <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-5 font-display text-sm font-medium text-accent-300">
           {onRequest ? 'View details' : 'View specifications'}
           <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-1" strokeWidth={1.75} />
         </span>

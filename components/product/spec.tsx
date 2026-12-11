@@ -104,16 +104,16 @@ export function SpecContent({ blocks, headingLevel = 3 }: { blocks: TextBlock[];
 export function KeySpecs({ specs, fullSpecsId }: { specs: KeySpec[]; fullSpecsId: string }) {
   if (!specs.length) return null;
   return (
-    <section aria-labelledby="key-specs-title" className="rounded-md border border-line bg-white">
-      <h2 id="key-specs-title" className="border-b border-line px-5 py-3.5 eyebrow text-accent-700">
+    <section aria-labelledby="key-specs-title" className="rounded-md border border-white/10 bg-night-800">
+      <h2 id="key-specs-title" className="border-b border-white/10 px-5 py-3.5 eyebrow text-accent-300">
         Key specifications
       </h2>
-      <ul className="divide-y divide-line">
+      <ul className="divide-y divide-white/10">
         {specs.map((s) => (
-          <li key={s.path} className="px-5 py-3 text-[0.9375rem] leading-relaxed text-ink-850 [font-variant-numeric:tabular-nums]">
+          <li key={s.path} className="px-5 py-3 text-[0.9375rem] leading-relaxed text-white [font-variant-numeric:tabular-nums]">
             {s.label && s.value ? (
               <>
-                <span className="font-medium text-brand-700">
+                <span className="font-medium text-white">
                   <InlineText text={s.label.trimEnd()} />
                 </span>{' '}
                 <InlineText text={s.value} />
@@ -124,7 +124,7 @@ export function KeySpecs({ specs, fullSpecsId }: { specs: KeySpec[]; fullSpecsId
           </li>
         ))}
       </ul>
-      <a href={`#${fullSpecsId}`} className="flex min-h-11 items-center gap-2 border-t border-line px-5 py-2.5 text-sm font-medium text-brand-500 hover:underline">
+      <a href={`#${fullSpecsId}`} className="flex min-h-11 items-center gap-2 border-t border-white/10 px-5 py-2.5 text-sm font-medium text-accent-300 hover:underline">
         <ArrowDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
         Full specifications
       </a>
@@ -135,11 +135,11 @@ export function KeySpecs({ specs, fullSpecsId }: { specs: KeySpec[]; fullSpecsId
 /** Status block for products whose specifications aren't published. No placeholder specs. */
 export function DetailsOnRequest({ productName }: { productName: string }) {
   return (
-    <div className="flex gap-3 rounded-md border border-accent-200 bg-accent-50 p-5">
-      <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-700" strokeWidth={1.75} />
+    <div className="flex gap-3 rounded-md border border-accent-500/40 bg-accent-500/10 p-5">
+      <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-300" strokeWidth={1.75} />
       <div>
-        <p className="font-display font-medium text-accent-900">Details on request</p>
-        <p className="mt-1.5 text-[0.9375rem] text-ink-850">
+        <p className="font-display font-medium text-accent-200">Details on request</p>
+        <p className="mt-1.5 text-[0.9375rem] text-white">
           Specifications for the {productName} haven’t been published on the website yet. Send an enquiry or call to ask for details.
         </p>
       </div>

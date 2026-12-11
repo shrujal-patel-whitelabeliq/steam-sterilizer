@@ -11,8 +11,8 @@ export function ContactFallback({ product, kind = 'enquiry' }: { product?: strin
   const mailto = (address: string) => `mailto:${address}?subject=${encodeURIComponent(subject)}`;
   const item = 'w-full justify-start break-all text-left';
   return (
-    <div className="rounded-md border border-line bg-white p-6 sm:p-8">
-      <p className="text-h4 text-brand-800">{kind === 'feedback' ? 'Send your feedback by email' : 'Send your enquiry by email or phone'}</p>
+    <div className="rounded-md border border-white/10 bg-night-800 p-6 sm:p-8">
+      <p className="text-h4 text-white">{kind === 'feedback' ? 'Send your feedback by email' : 'Send your enquiry by email or phone'}</p>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         <li>
           <ButtonLink href={mailto(CONTACT.emailFooter)} className={item}>

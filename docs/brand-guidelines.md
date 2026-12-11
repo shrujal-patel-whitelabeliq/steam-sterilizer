@@ -129,3 +129,21 @@ Lucide icons with a 1.5 px stroke and round caps, matching the thin-line style o
 - New microcopy is limited to functional UI text: buttons, labels, breadcrumbs, form messages. Examples: “View specifications”, “Enquire about this product”, “Details on request”.
 - **Never** add superlatives, statistics, certifications, client names, testimonials, years-in-business figures or capacities that aren't on the live site.
 - Company name as published: **JB Brothers**. The About page also mentions “KARSANDAS BECHARDAS & SONS – KB” historically, which stays verbatim in that context only.
+
+## Revision, 2026-12-11: dark theme
+
+At the client's request the site now uses a full dark theme, in the style of the Orisa and Qran references. The header uses `logo_white-1.png`, which is what the live site's header uses. The logo files, colours and proportions are unchanged.
+
+| Token | Value | Use |
+|---|---|---|
+| `night-950` | #08071a | Page background, header (75% with blur), footer |
+| `night-900` | #0d0b24 | Alternate sections, panels |
+| `night-800` | #14112f | Cards, inputs, menus |
+| `night-700` | #1d1940 | Active flow-diagram step |
+| `mist-300` | #bdbbd2 | Body text (10.6:1 on night-950) |
+| `mist-400` | #9c9ab8 | Secondary text (7.3:1 on night-950, 6.7:1 on night-800) |
+
+- Links and small accents use `accent-300` (cyan tint), and headings are white.
+- Primary buttons stay brand indigo with white text, and hover lightens them to `brand-400` (white text 5.3:1).
+- Product photos and client logos keep their light panels (`photo`, white), because the source images have light backgrounds.
+- Error and success text are lightened (`#ff9b8f` 9.0:1, `#6ee7a8` 11.9:1 on night-800).

@@ -11,7 +11,7 @@ const Lightbox = dynamic(() => import('./Lightbox'), { ssr: false });
 
 const KIND: Record<LightboxImage['kind'], string> = { photo: 'Photo', diagram: 'Diagram', drawing: 'Drawing', logo: 'Logo', icon: 'Icon' };
 
-const surface = (kind: LightboxImage['kind']) => (kind === 'photo' ? 'bg-photo' : 'bg-white');
+const surface = (kind: LightboxImage['kind']) => (kind === 'photo' ? 'bg-photo' : 'bg-night-800');
 
 /** Product detail media: main image (opens the lightbox), kind label and thumbnails (M-FADE swap). */
 export function ProductMedia({ images, productName }: { images: LightboxImage[]; productName: string }) {
@@ -25,7 +25,7 @@ export function ProductMedia({ images, productName }: { images: LightboxImage[];
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          'group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md border border-line p-6 sm:p-10',
+          'group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md border border-white/10 p-6 sm:p-10',
           surface(image.kind),
         )}
       >
@@ -40,7 +40,7 @@ export function ProductMedia({ images, productName }: { images: LightboxImage[];
           fetchPriority={active === 0 ? 'high' : 'auto'}
           className={cn('h-auto max-h-full w-auto max-w-full animate-[fade-in_0.15s_ease-out] object-contain', image.kind === 'photo' && 'mix-blend-multiply')}
         />
-        <span className="absolute top-3 left-3 rounded-sm border border-line bg-white/95 px-2 py-1 font-display text-xs font-medium text-ink-850">{KIND[image.kind]}</span>
+        <span className="absolute top-3 left-3 rounded-sm border border-white/10 bg-night-800/95 px-2 py-1 font-display text-xs font-medium text-white">{KIND[image.kind]}</span>
         <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm bg-brand-900/80 px-2.5 py-1.5 font-display text-xs font-medium text-white">
           <Maximize2 aria-hidden="true" className="size-3.5" strokeWidth={2} />
           View larger
@@ -57,7 +57,7 @@ export function ProductMedia({ images, productName }: { images: LightboxImage[];
                 onClick={() => setActive(i)}
                 className={cn(
                   'relative block aspect-square w-full overflow-hidden rounded-sm border transition-[border-color,box-shadow] duration-150',
-                  'border-line hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:ring-2 aria-pressed:ring-brand-500',
+                  'border-white/10 hover:border-white/25 aria-pressed:border-white/45 aria-pressed:ring-2 aria-pressed:ring-brand-500',
                   surface(img.kind),
                 )}
               >
@@ -91,7 +91,7 @@ export function ZoomableFigure({ image, caption, sizes = '(min-width: 1024px) 52
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full overflow-hidden rounded-md border border-line bg-white p-3"
+        className="group relative block w-full overflow-hidden rounded-md border border-white/10 bg-night-800 p-3"
       >
         <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} className="mx-auto h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full object-contain" />
         <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm bg-brand-900/80 px-2.5 py-1.5 font-display text-xs font-medium text-white">
@@ -99,7 +99,7 @@ export function ZoomableFigure({ image, caption, sizes = '(min-width: 1024px) 52
           View larger
         </span>
       </button>
-      <figcaption className="mt-3 text-sm text-ink-600">{caption}</figcaption>
+      <figcaption className="mt-3 text-sm text-mist-300">{caption}</figcaption>
       {open && <Lightbox images={[image]} index={0} label={image.alt} onIndexChange={() => {}} onClose={() => setOpen(false)} />}
     </figure>
   );
@@ -121,7 +121,7 @@ export function GalleryGrid({ items, label }: { items: GalleryTile[]; label: str
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className={cn('group relative block aspect-square w-full overflow-hidden rounded-md border border-line', surface(it.image.kind))}
+              className={cn('group relative block aspect-square w-full overflow-hidden rounded-md border border-white/10', surface(it.image.kind))}
             >
               <Image
                 src={it.image.src}
@@ -133,7 +133,7 @@ export function GalleryGrid({ items, label }: { items: GalleryTile[]; label: str
               />
             </button>
             {it.product && (
-              <Link href={it.product.href} className="mt-2 text-sm leading-snug text-brand-600 underline-offset-4 hover:underline">
+              <Link href={it.product.href} className="mt-2 text-sm leading-snug text-brand-200 underline-offset-4 hover:underline">
                 {it.product.name}
               </Link>
             )}
@@ -180,7 +180,7 @@ export function VideoPlayer({
           <Image src={poster.src} alt="" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
           <span aria-hidden="true" className="absolute inset-0 bg-brand-900/35 transition-colors duration-150 group-hover:bg-brand-900/20" />
           <span className="relative flex flex-col items-center gap-3">
-            <span aria-hidden="true" className="grid size-16 place-items-center rounded-pill bg-white text-brand-600 shadow-raised transition-transform duration-150 group-hover:scale-105 sm:size-20">
+            <span aria-hidden="true" className="grid size-16 place-items-center rounded-pill bg-night-800 text-brand-200 shadow-raised transition-transform duration-150 group-hover:scale-105 sm:size-20">
               <Play className="ml-1 size-7 fill-current" strokeWidth={1.5} />
             </span>
             <span className="rounded-sm bg-brand-900/80 px-3 py-1.5 font-display text-sm font-medium text-white">
@@ -223,7 +223,7 @@ export function RailControls({ railId, label }: { railId: string; label: string 
   };
 
   const btn =
-    'grid size-11 place-items-center rounded-pill border border-brand-300 text-brand-600 transition-colors duration-150 hover:border-brand-500 hover:bg-brand-500 hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-600';
+    'grid size-11 place-items-center rounded-pill border border-white/25 text-brand-200 transition-colors duration-150 hover:border-white/45 hover:bg-brand-500 hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-200';
   return (
     <div className="flex gap-2" role="group" aria-label={label} data-js-only>
       <button type="button" className={btn} onClick={() => move(-1)} disabled={state.start} aria-controls={railId}>

@@ -17,7 +17,7 @@ export function InlineText({ text }: { text: string }) {
 
 export function Eyebrow({ children, tone = 'light', className, as: Tag = 'p' }: { children: ReactNode; tone?: 'light' | 'dark'; className?: string; as?: ElementType }) {
   return (
-    <Tag className={cn('eyebrow flex items-center gap-3', tone === 'dark' ? 'text-accent-300' : 'text-accent-700', className)}>
+    <Tag className={cn('eyebrow flex items-center gap-3', tone === 'dark' ? 'text-accent-300' : 'text-accent-300', className)}>
       <span aria-hidden="true" className={cn('h-px w-6', tone === 'dark' ? 'bg-amber-500' : 'bg-accent-500')} />
       {children}
     </Tag>
@@ -31,9 +31,9 @@ export function Badge({ children, variant = 'neutral', className }: { children: 
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-display text-xs leading-none font-medium tracking-[0.02em]',
-        variant === 'neutral' && 'border-line bg-surface text-ink-850',
-        variant === 'info' && 'border-accent-200 bg-accent-50 text-accent-800',
-        variant === 'category' && 'border-brand-100 bg-brand-50 text-brand-600',
+        variant === 'neutral' && 'border-white/10 bg-night-900 text-white',
+        variant === 'info' && 'border-accent-500/40 bg-accent-500/10 text-accent-300',
+        variant === 'category' && 'border-white/10 bg-white/[0.04] text-brand-200',
         className,
       )}
     >
@@ -45,10 +45,10 @@ export function Badge({ children, variant = 'neutral', className }: { children: 
 export type SectionTone = 'light' | 'surface' | 'dark' | 'indigo';
 
 const TONES: Record<SectionTone, string> = {
-  light: 'bg-white',
-  surface: 'bg-surface',
-  dark: 'bg-ink-900 text-ink-300 [&_h2]:text-white [&_h3]:text-white',
-  indigo: 'bg-brand-900 text-brand-100 [&_h2]:text-white [&_h3]:text-white',
+  light: 'bg-night-950',
+  surface: 'bg-night-900',
+  dark: 'bg-night-800 text-mist-300 [&_h2]:text-white [&_h3]:text-white',
+  indigo: 'bg-[linear-gradient(160deg,var(--color-brand-800),var(--color-night-950)_70%)] text-brand-100 [&_h2]:text-white [&_h3]:text-white',
 };
 
 export function Section({ tone = 'light', className, children, ...rest }: { tone?: SectionTone } & ComponentProps<'section'>) {
@@ -89,7 +89,7 @@ export function SectionHeading({
           {title}
         </h2>
         {lead && (
-          <div data-reveal className={cn('mt-5 text-lg leading-relaxed', tone === 'dark' ? 'text-ink-300' : 'text-ink-600')}>
+          <div data-reveal className={cn('mt-5 text-lg leading-relaxed', tone === 'dark' ? 'text-ink-300' : 'text-mist-300')}>
             {lead}
           </div>
         )}

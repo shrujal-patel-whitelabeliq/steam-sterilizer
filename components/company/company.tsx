@@ -13,7 +13,7 @@ function ProfileLine({ line }: { line: string }) {
   if (!split) return <InlineText text={line} />;
   return (
     <>
-      <span className="font-medium text-brand-700">
+      <span className="font-medium text-white">
         <InlineText text={split.label.trimEnd()} />
       </span>{' '}
       <InlineText text={split.value} />
@@ -33,7 +33,7 @@ export function CompanyContent({ blocks, profileHeading }: { blocks: TextBlock[]
     if (!profile) return;
     out.push(
       // One row per published paragraph, keeping its line breaks: some lines break mid-sentence on the live page.
-      <ul key={key} className="divide-y divide-line rounded-md border border-line bg-white">
+      <ul key={key} className="divide-y divide-white/10 rounded-md border border-white/10 bg-night-800">
         {profile.map((p, i) => (
           <li key={i} className="px-5 py-3.5 text-[1.0625rem] leading-relaxed">
             {p.split('\n').map((line, j) => (
@@ -93,7 +93,7 @@ export function CompanyNav({ current }: { current: string }) {
           <Link
             href={l.href}
             aria-current={l.slug === current ? 'page' : undefined}
-            className="flex min-h-10 items-center rounded-sm border-l-2 border-transparent px-3 text-[0.9375rem] text-ink-850 hover:bg-brand-50 hover:text-brand-600 aria-[current=page]:border-accent-500 aria-[current=page]:bg-brand-50 aria-[current=page]:font-medium aria-[current=page]:text-brand-700"
+            className="flex min-h-10 items-center rounded-sm border-l-2 border-transparent px-3 text-[0.9375rem] text-white hover:bg-white/[0.04] hover:text-brand-200 aria-[current=page]:border-accent-500 aria-[current=page]:bg-white/[0.04] aria-[current=page]:font-medium aria-[current=page]:text-white"
           >
             {l.label}
           </Link>
@@ -104,15 +104,15 @@ export function CompanyNav({ current }: { current: string }) {
   return (
     // Named apart from the footer's "Company" navigation so every landmark has a unique name.
     <nav aria-label="Company pages">
-      <details className="group rounded-md border border-line bg-white lg:hidden">
-        <summary className="flex min-h-12 list-none items-center justify-between px-4 font-display font-medium text-brand-800">
+      <details className="group rounded-md border border-white/10 bg-night-800 lg:hidden">
+        <summary className="flex min-h-12 list-none items-center justify-between px-4 font-display font-medium text-white">
           Company pages
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-open:rotate-90" strokeWidth={1.75} />
         </summary>
-        <div className="border-t border-line p-2">{list}</div>
+        <div className="border-t border-white/10 p-2">{list}</div>
       </details>
       <div className="hidden lg:sticky lg:top-28 lg:block">
-        <p className="eyebrow px-3 text-accent-700">Company</p>
+        <p className="eyebrow px-3 text-accent-300">Company</p>
         <div className="mt-3">{list}</div>
       </div>
     </nav>
@@ -122,12 +122,12 @@ export function CompanyNav({ current }: { current: string }) {
 /** Pages the live site marks "Coming Soon": the verbatim status plus a way to get the information. */
 export function ComingSoonNotice({ title }: { title: string }) {
   return (
-    <div className="rounded-md border border-line bg-surface p-8">
-      <p className="flex items-center gap-3 font-display text-h3 text-brand-800">
-        <Clock aria-hidden="true" className="size-6 text-accent-700" strokeWidth={1.75} />
+    <div className="rounded-md border border-white/10 bg-night-900 p-8">
+      <p className="flex items-center gap-3 font-display text-h3 text-white">
+        <Clock aria-hidden="true" className="size-6 text-accent-300" strokeWidth={1.75} />
         Coming Soon
       </p>
-      <p className="mt-3 max-w-xl text-ink-600">The {title} page hasn’t been published yet. For information, contact JB Brothers.</p>
+      <p className="mt-3 max-w-xl text-mist-300">The {title} page hasn’t been published yet. For information, contact JB Brothers.</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink href="/contact/">Contact Us</ButtonLink>
         <ButtonLink href="/products/" variant="secondary">
@@ -140,19 +140,19 @@ export function ComingSoonNotice({ title }: { title: string }) {
 
 function Card({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <div className="flex gap-4 rounded-md border border-line bg-white p-6">
-      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-pill bg-brand-50 text-brand-500">
+    <div className="flex gap-4 rounded-md border border-white/10 bg-night-800 p-6">
+      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-pill bg-white/[0.04] text-accent-300">
         {icon}
       </span>
       <div className="min-w-0">
         <h3 className="text-h4">{title}</h3>
-        <div className="mt-2 text-ink-850">{children}</div>
+        <div className="mt-2 text-white">{children}</div>
       </div>
     </div>
   );
 }
 
-const link = 'text-brand-500 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500';
+const link = 'text-accent-300 underline decoration-white/30 underline-offset-4 hover:decoration-accent-400';
 
 /** Contact details exactly as published on the Contact Us page, with tel:/mailto: links and a Maps link. */
 export function ContactCards() {
@@ -173,7 +173,7 @@ export function ContactCards() {
       </Card>
       <Card icon={<Phone className="size-5" strokeWidth={1.75} />} title={CONTACT.headings.anytime}>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <dt className="flex items-center gap-1.5 text-ink-600">
+          <dt className="flex items-center gap-1.5 text-mist-300">
             <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
             Phone:
           </dt>
@@ -182,7 +182,7 @@ export function ContactCards() {
               {CONTACT.phone.label}
             </a>
           </dd>
-          <dt className="flex items-center gap-1.5 text-ink-600">
+          <dt className="flex items-center gap-1.5 text-mist-300">
             <Smartphone aria-hidden="true" className="size-4" strokeWidth={1.75} />
             Mobile:
           </dt>
@@ -195,7 +195,7 @@ export function ContactCards() {
               {CONTACT.mobile.numbers[1].label}
             </a>
           </dd>
-          <dt className="flex items-center gap-1.5 text-ink-600">
+          <dt className="flex items-center gap-1.5 text-mist-300">
             <Printer aria-hidden="true" className="size-4" strokeWidth={1.75} />
             Fax:
           </dt>

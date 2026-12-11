@@ -21,21 +21,21 @@ export function FlowDiagram({ flow, legendLabel }: { flow: Flow; legendLabel: st
         </div>
       </div>
       <div className="lg:col-span-7">
-        <h3 className="eyebrow text-accent-700">{legendLabel}</h3>
+        <h3 className="eyebrow text-accent-300">{legendLabel}</h3>
         <ol data-steps role="list" className="mt-4 space-y-2">
           {steps.map((s) => (
             <li
               key={s.n}
               data-step
-              className="flex items-start gap-4 rounded-md border border-line bg-surface px-4 py-3 transition-[background-color,border-color,box-shadow] duration-200 lg:py-5"
+              className="flex items-start gap-4 rounded-md border border-white/10 bg-night-900 px-4 py-3 transition-[background-color,border-color,box-shadow] duration-200 lg:py-5"
             >
               <span
                 data-step-index
-                className="grid size-9 shrink-0 place-items-center rounded-pill border border-brand-200 bg-white font-display text-sm font-medium text-brand-600 transition-colors duration-200"
+                className="grid size-9 shrink-0 place-items-center rounded-pill border border-white/15 bg-night-800 font-display text-sm font-medium text-brand-200 transition-colors duration-200"
               >
                 {s.n}
               </span>
-              <span className="pt-1.5 text-ink-850">{s.text}</span>
+              <span className="pt-1.5 text-white">{s.text}</span>
             </li>
           ))}
         </ol>

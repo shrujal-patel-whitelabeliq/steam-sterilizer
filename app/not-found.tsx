@@ -10,12 +10,12 @@ export const metadata: Metadata = { title: 'Page not found', robots: { index: fa
 
 export default function NotFound() {
   return (
-    <div className="bg-surface">
+    <div className="bg-night-900">
       <div className="container-site py-16 lg:py-24">
         <div className="max-w-2xl">
           <Eyebrow>Error 404</Eyebrow>
           <h1 className="mt-4 text-h1">Page not found</h1>
-          <p className="mt-5 text-lg leading-relaxed text-ink-600">
+          <p className="mt-5 text-lg leading-relaxed text-mist-300">
             The page you were looking for isn’t here. It may have moved when the website was rebuilt. Search the products, pick a category, or contact
             us.
           </p>
